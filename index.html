@@ -201,10 +201,62 @@ body{
 
 /* ── RESPONSIVE ── */
 @media(max-width:700px){
-  :root{--sidebar:0px}
+  :root{
+    --sidebar:0px;
+    --player-h:76px;
+    --pip-w:260px;
+  }
+
+  /* layout */
   #sidebar{display:none}
-  #app{grid-template-columns:1fr}
-  #player-bar{grid-column:1/2}
+  #app{grid-template-columns:1fr;grid-template-rows:1fr var(--player-h)}
+  
+  /* make player bar fixed so content can scroll underneath */
+  #player-bar{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    grid-column:unset;
+    z-index:120;
+    padding:0 12px;
+    height:var(--player-h);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  /* avoid content being hidden behind the fixed player */
+  #track-list-wrap{padding-bottom:calc(var(--player-h) + 12px)}
+  .track-list{padding:8px 12px calc(var(--player-h) + 20px)}
+
+  /* compact player for touch */
+  .player-info{display:none}
+  .player-thumb{width:44px;height:32px}
+  .play-btn{width:52px;height:52px}
+  .ctrl-btn{padding:10px;border-radius:10px}
+  .progress-section{padding:0 8px}
+  .volume-section{display:none}
+  .player-extras{display:none}
+
+  /* header / inputs */
+  .main-header{padding:12px 12px 8px;gap:8px}
+  #search-input{width:120px}
+  .add-bar{padding:10px 12px}
+  #url-input{padding:8px 10px;font-size:13px}
+
+  /* mobile performance / visuals */
+  .bg-orbs{display:none}
+  #pip{right:12px;left:auto;width:var(--pip-w);bottom:calc(var(--player-h) + 12px)}
+  #toast{bottom:calc(var(--player-h) + 16px);left:50%;transform:translateX(-50%) translateY(0)}
+  .modal{width:94vw;padding:18px}
+
+  /* larger touch targets in lists */
+  .track-item{padding:12px 12px;border-radius:12px}
+  .playlist-item{padding:12px}
+
+  /* simpler scrollbar on mobile */
+  ::-webkit-scrollbar{height:6px;width:6px}
 }
 
 /* ── FOCUS ── */
